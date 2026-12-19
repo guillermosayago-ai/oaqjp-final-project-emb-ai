@@ -26,7 +26,7 @@ def emotion_detector(text_to_analyze):
         sadness_score = emotions['sadness']
         dominant_emotion = max(emotions, key=emotions.get)
     # Si el código de estado de la respuesta es 500, establece text en None
-    elif response.status_code == 500:
+    elif response.status_code == 400:
         anger_score = None
         disgust_score = None
         fear_score = None

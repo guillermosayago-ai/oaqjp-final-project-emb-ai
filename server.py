@@ -1,3 +1,8 @@
+"""
+Executing this function initiates the application of emotion
+detection to be executed over the Flask channel and deployed on
+localhost:5000.
+"""
 from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
 
@@ -5,7 +10,10 @@ app = Flask("Emotion Detection")
 
 @app.route("/emotionDetector")
 def sent_detector():
-    # Recuperar el texto a analizar de los argumentos de la solicitud
+    """
+    Analyzes the text provided via GET request and returns
+    the emotion scores along with the dominant emotion.
+    """
     text_to_analyze = request.args.get('textToAnalyze')
     # Pasar el texto a la función emotion detector y almacenar la respuesta
     emotions = emotion_detector(text_to_analyze)
@@ -16,27 +24,25 @@ def sent_detector():
     joy_score = emotions['joy']
     sadness_score = emotions['sadness']
     dominant_emotion = emotions['dominant_emotion']
-    # Devolver una cadena formateada 
+    # Devolver una cadena formateada
     if dominant_emotion is None:
         response_text = "Invalid text! Please try again!"
     else:
         response_text = (
-        "For the given statement, the system response is "
-        "'anger': {}, 'disgust': {}, "
-        "'fear': {}, 'joy': {} and "
-        "'sadness': {}. The dominant emotion is <b>{}</b>."
-        ).format(
-            anger_score,
-            disgust_score,
-            fear_score,
-            joy_score,
-            sadness_score,
-            dominant_emotion,
+        f"For the given statement, the system response is "
+        f"'anger': {anger_score}, 'disgust': {disgust_score}, "
+        f"'fear': {fear_score}, 'joy': {joy_score} and "
+        f"'sadness': {sadness_score}. The dominant emotion is "
+        f"<b>{dominant_emotion}</b>."
         )
+
     return response_text
- 
+
 @app.route("/")
 def render_index_page():
+    """
+    Renders the main HTML interface of the application.
+    """
     return render_template('index.html')
 
 if __name__ == "__main__":
